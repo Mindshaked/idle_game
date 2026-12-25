@@ -15,6 +15,8 @@ function advance() {
 
     startSound.play().catch(() => {});
     intro.classList.add("leaving");
+    // The game is only loaded now, so no time passes while the intro is on screen.
+    import("./script.js");
     setTimeout(() => intro.remove(), 600);
 }
 
