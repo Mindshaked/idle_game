@@ -5,8 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>idle_game</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="intro.css">
 </head>
 <body>
+
+    <div id="intro" role="button" tabindex="0" aria-label="Skip intro / start game">
+        <div id="intro-studio">
+            <div id="intro-logo">eSoDi</div>
+            <div id="intro-presents">presents</div>
+        </div>
+        <div id="intro-title-screen">
+            <h1 id="intro-title">SOUL CITY</h1>
+            <p id="intro-start">CLICK TO START</p>
+        </div>
+    </div>
 
     <div id="top-bar">
         <div id="top-left">
@@ -371,6 +383,7 @@
 
     </div>
 
+<script src="intro.js" type="module"></script>
 <script src="script.js" type="module"></script>
 </body>
 </html>

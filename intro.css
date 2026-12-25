@@ -1,0 +1,81 @@
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    background: black;
+    color: white;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    transition: opacity 0.6s;
+}
+
+#intro-studio,
+#intro-title-screen {
+    grid-area: 1 / 1;
+}
+
+#intro-studio {
+    animation: intro-studio 3s forwards;
+}
+
+#intro-logo {
+    font-size: clamp(56px, 12vw, 128px);
+    text-shadow: 4px 0 #ff2a6d, -4px 0 #05d9e8;
+}
+
+#intro-presents {
+    font-size: clamp(16px, 2.5vw, 28px);
+    letter-spacing: 0.4em;
+}
+
+#intro-title-screen {
+    visibility: hidden;
+    opacity: 0;
+}
+
+#intro.show-title #intro-studio {
+    display: none;
+}
+
+#intro.show-title #intro-title-screen {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.8s;
+}
+
+#intro-title {
+    margin: 0;
+    font-size: clamp(48px, 10vw, 112px);
+    font-weight: normal;
+    color: #05d9e8;
+    text-shadow: 0 0 12px #05d9e8, 5px 5px #ff2a6d;
+}
+
+#intro-start {
+    margin-top: 64px;
+    font-size: clamp(16px, 2.5vw, 28px);
+    animation: intro-blink 1.2s steps(1) infinite;
+}
+
+#intro.leaving {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes intro-studio {
+    0% { opacity: 0; }
+    25%, 75% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes intro-blink {
+    50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #intro-start { animation: none; }
+}
